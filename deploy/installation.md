@@ -369,6 +369,17 @@ python manage.py createsuperuser
 python manage.py createcachetable
 ```
 
+## Home Directory
+
+Set the `/home/django` folder permissions to 711.
+
+```bash
+cd /home
+chmod 771 django
+cd /home/django/urlshortener
+chown -R django:www-data static_cdn
+```
+
 ## Server Configuration Guide
 
 Complete the [Configuration Guide](configuration.md)
