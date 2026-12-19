@@ -30,7 +30,7 @@ PRODUCTION = config('PRODUCTION', default=False, cast=bool)
 if PRODUCTION == True:
     DEBUG = False
     SECRET_KEY = config('PROD_SECRET_KEY')
-    SECRET_KEY_FALLBACKS = config('PROD_SECRET_KEY_FALLBACK')
+    SECRET_KEY_FALLBACKS = config('SECRET_KEY_FALLBACK', default="", cast=Csv())
     ALLOWED_HOSTS = config('PROD_ALLOWED_HOSTS', cast=Csv())
     ## Security
     SECURE_SSL_HOST = config('SECURE_SSL_HOST')
