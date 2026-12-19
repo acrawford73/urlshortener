@@ -30,7 +30,7 @@ PRODUCTION = config('PRODUCTION', default=False, cast=bool)
 if PRODUCTION == True:
     DEBUG = False
     SECRET_KEY = config('PROD_SECRET_KEY')
-    SECRET_KEY_FALLBACK = config('PROD_SECRET_KEY_FALLBACK')
+    SECRET_KEY_FALLBACKS = config('PROD_SECRET_KEY_FALLBACK')
     ALLOWED_HOSTS = config('PROD_ALLOWED_HOSTS', cast=Csv())
     ## Security
     SECURE_SSL_HOST = config('SECURE_SSL_HOST')
@@ -241,7 +241,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 ### FORMS
 CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap5'
 CRISPY_TEMPLATE_PACK = 'bootstrap5'
-
+FORMS_URLFIELD_ASSUME_HTTPS = True
 
 ### TAGGIT
 TAGGIT_CASE_INSENSITIVE = True

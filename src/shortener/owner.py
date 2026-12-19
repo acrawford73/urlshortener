@@ -53,10 +53,14 @@ class OwnerCreateView(LoginRequiredMixin, CreateView):
 	"""
 
 	def form_valid(self, form):
-		object = form.save(commit=False)
-		object.owner = self.request.user
-		object.save()
-		return super(OwnerCreateView, self).form_valid(form)
+		form.instance.owner = self.request.user
+		return super().form_valid(form)
+	
+	# def form_valid(self, form):
+	# 	object = form.save(commit=False)
+	# 	object.owner = self.request.user
+	# 	object.save()
+	# 	return super(OwnerCreateView, self).form_valid(form)
 
 
 class OwnerUpdateView(LoginRequiredMixin, UpdateView):

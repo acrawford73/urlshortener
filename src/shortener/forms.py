@@ -8,6 +8,7 @@ from .utils.urls import validate_url_safe, URLValidationError
 
 
 class ShortURLForm(forms.ModelForm):
+	long_url = forms.URLField(assume_scheme="https", max_length=2048, help_text="Place the full URL starting with https://")
 	class Meta:
 		model = ShortURL
 		fields = ['long_url']
@@ -23,6 +24,7 @@ class ShortURLForm(forms.ModelForm):
 
 
 class ShortURLUpdateForm(forms.ModelForm):
+	long_url = forms.URLField(assume_scheme="https", max_length=2048, help_text="Place the full URL starting with https://")
 	class Meta:
 		model = ShortURL
 		fields = ['private', 'title', 'long_url', 'tags']
